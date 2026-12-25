@@ -1,72 +1,76 @@
 # hybrid-rag-eval
 
-Perguntas e respostas sobre documentos com **RAG híbrido** (BM25 + busca vetorial + reranking) e **avaliação quantitativa** comparando as estratégias de busca.
+Question answering over documents with **hybrid RAG** (BM25 + vector search + reranking) and a **quantitative evaluation** that compares the search strategies.
 
-> O objetivo não é só responder: é **medir** quanto cada técnica melhora a recuperação.
+> The goal is not just to answer: it is to **measure** how much each technique improves retrieval.
 
 ![CI](https://github.com/DaviAlvesLeao/hybrid-rag-eval/actions/workflows/ci.yml/badge.svg)
 
-## Resultados
+The code and docs are in English. The LLM prompts, the Solr text analyzer and the sample questions are in Portuguese because the system targets Portuguese documents.
 
-<!-- Substitua pela tabela gerada em results/eval_results.md -->
-| Modo | Recall@5 | MRR | Faithfulness | Latência p50 (ms) |
+## Results
+
+<!-- Replace with the table generated in results/eval_results.md -->
+| Mode | Recall@5 | MRR | Faithfulness | p50 latency (ms) |
 |---|---|---|---|---|
 | bm25 | – | – | – | – |
 | vector | – | – | – | – |
 | hybrid (RRF) | – | – | – | – |
 | hybrid + rerank | – | – | – | – |
 
-## Arquitetura
+## Architecture
 
-Solr (BM25, analisador PT) + Qdrant (multilingual-e5) → RRF → cross-encoder → LLM (Ollama) com citações → avaliação (Recall@k, MRR, LLM-as-judge). Traces em OpenTelemetry/Jaeger.
-Detalhes em [`docs/arquitetura.md`](docs/arquitetura.md). O porquê de cada escolha está nas [ADRs](docs/adr/README.md).
+Solr (BM25, Portuguese analyzer) + Qdrant (multilingual-e5) → RRF → cross-encoder → LLM (Ollama) with citations → evaluation (Recall@k, MRR, LLM-as-judge). Traces in OpenTelemetry/Jaeger.
+Details in [`docs/architecture.md`](docs/architecture.md). The reasoning behind each choice is in the [ADRs](docs/adr/README.md).
 
-## Como rodar
+## Getting started
+
+Requires Docker and [Ollama](https://ollama.com) installed on the host.
 
 ```bash
 cp .env.example .env
-make up          # Solr, Qdrant, Ollama, Jaeger, API, UI
-make model       # baixa o LLM (qwen2.5:3b)
-# coloque PDFs/DOCX em data/raw/
+make up          # Solr, Qdrant, Jaeger, API, UI
+make model       # downloads the LLM (qwen2.5:3b) into the host's Ollama
+# put PDF/DOCX files in data/raw/
 make ingest
 ```
 
-| Serviço | URL |
+| Service | URL |
 |---|---|
 | API (Swagger) | http://localhost:8000/docs |
 | UI | http://localhost:8501 |
 | Jaeger | http://localhost:16686 |
 | Solr | http://localhost:8983 |
 
-### Avaliação
+### Evaluation
 ```bash
-cp eval/dataset.example.jsonl eval/dataset.jsonl   # e escreva suas perguntas
-make eval         # métricas de busca dos 4 modos
-make eval-judge   # + fidelidade das respostas (LLM-as-judge)
+cp eval/dataset.example.jsonl eval/dataset.jsonl   # then write your own questions
+make eval         # retrieval metrics for the 4 modes
+make eval-judge   # + answer faithfulness (LLM-as-judge)
 ```
 
-### Desenvolvimento local (sem Docker para a API)
+### Local development (API outside Docker)
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[ml,ui,dev]"
-docker compose up -d solr qdrant ollama jaeger
+docker compose up -d solr qdrant jaeger
 rag ingest data/raw
 uvicorn hybrid_rag.api.main:app --reload
 make test
 ```
 
-## Estrutura
+## Project structure
 ```
 src/hybrid_rag/
-  ingestion/   loaders, chunking, pipeline        (etapa 1)
-  retrieval/   bm25_solr, vector_qdrant, fusion,  (etapa 2)
+  ingestion/   loaders, chunking, pipeline        (stage 1)
+  retrieval/   bm25_solr, vector_qdrant, fusion,  (stage 2)
                reranker, hybrid
-  generation/  prompts, llm                       (etapa 3)
-  api/         FastAPI                            (etapa 5)
-eval/          métricas, juiz, runner, dataset    (etapa 4)
+  generation/  prompts, llm                       (stage 3)
+  api/         FastAPI                            (stage 5)
+eval/          metrics, judge, runner, dataset    (stage 4)
 ui/            Streamlit
-docs/          arquitetura, roteiro, ADRs
+docs/          architecture, ADRs
 ```
 
-## Licença
+## License
 MIT

@@ -1,17 +1,17 @@
-# 00XX — Título curto da decisão
+# 00XX — Short decision title
 
-- **Status:** Proposta | Aceita | Substituída por 00YY
-- **Data:** AAAA-MM-DD
+- **Status:** Proposed | Accepted | Superseded by 00YY
+- **Date:** YYYY-MM-DD
 
-## Contexto
-Qual problema ou força motivou a decisão?
+## Context
+What problem or force motivated the decision?
 
-## Decisão
-O que foi decidido, em uma ou duas frases diretas.
+## Decision
+What was decided, in one or two direct sentences.
 
-## Alternativas consideradas
-- **Opção A** — por que não.
-- **Opção B** — por que não.
+## Alternatives considered
+- **Option A** — why not.
+- **Option B** — why not.
 
-## Consequências
-O que fica mais fácil, o que fica mais difícil, e o que precisa ser observado.
+## Consequences
+What gets easier, what gets harder, and what needs watching.

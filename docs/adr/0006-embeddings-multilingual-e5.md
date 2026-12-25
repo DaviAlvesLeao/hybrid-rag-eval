@@ -1,18 +1,18 @@
-# 0006 — Embeddings multilingual-e5-small
+# 0006 — multilingual-e5-small embeddings
 
-- **Status:** Aceita
-- **Data:** 2026-12-22
+- **Status:** Accepted
+- **Date:** 2026-12-22
 
-## Contexto
-Os documentos estão em português. O modelo precisa rodar em CPU, em notebook.
+## Context
+The documents are in Portuguese. The model must run on a laptop CPU.
 
-## Decisão
-`intfloat/multilingual-e5-small` (384 dimensões) via sentence-transformers, com vetores normalizados. Os modelos E5 exigem os prefixos `query: ` e `passage: `; o código os aplica automaticamente (`embeddings.py`).
+## Decision
+`intfloat/multilingual-e5-small` (384 dimensions) via sentence-transformers, with normalized vectors. E5 models require the `query: ` and `passage: ` prefixes; the code applies them automatically (`embeddings.py`).
 
-## Alternativas consideradas
-- **all-MiniLM-L6-v2** — rápido, mas treinado em inglês.
-- **multilingual-e5-large / bge-m3** — melhores, porém 3 a 5 vezes mais lentos em CPU. Bom experimento: troque `EMBEDDING_MODEL` e rode a avaliação.
-- **Embeddings por API (OpenAI)** — custo e dependência externa; o projeto deve rodar 100% local.
+## Alternatives considered
+- **all-MiniLM-L6-v2** — fast, but trained on English.
+- **multilingual-e5-large / bge-m3** — better, but 3 to 5 times slower on CPU. A good experiment: change `EMBEDDING_MODEL` and run the evaluation.
+- **API embeddings (OpenAI)** — cost and an external dependency; the project must run 100% locally.
 
-## Consequências
-- Trocar o modelo exige reindexar (`rag reset && rag ingest`), porque muda a dimensão e o espaço vetorial.
+## Consequences
+- Changing the model requires reindexing (`rag reset && rag ingest`), because the dimension and the vector space change.

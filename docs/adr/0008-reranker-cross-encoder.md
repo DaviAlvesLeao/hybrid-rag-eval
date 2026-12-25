@@ -1,18 +1,18 @@
-# 0008 — Reranking com cross-encoder
+# 0008 — Reranking with a cross-encoder
 
-- **Status:** Aceita
-- **Data:** 2026-12-22
+- **Status:** Accepted
+- **Date:** 2026-12-22
 
-## Contexto
-Embeddings (bi-encoders) codificam pergunta e trecho separadamente: é rápido, mas impreciso. Um cross-encoder lê os dois juntos e dá um score de relevância bem melhor, porém é caro demais para rodar no corpus inteiro.
+## Context
+Embeddings (bi-encoders) encode the question and the chunk separately: fast, but imprecise. A cross-encoder reads both together and gives a much better relevance score, but it is too expensive to run over the whole corpus.
 
-## Decisão
-Pipeline em dois estágios: a busca híbrida traz até 30 candidatos e o cross-encoder `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (multilíngue, treinado no mMARCO) reordena e devolve o top-k.
+## Decision
+A two-stage pipeline: hybrid search returns up to 30 candidates, then the `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` cross-encoder (multilingual, trained on mMARCO) reorders them and returns the top-k.
 
-## Alternativas consideradas
-- **Sem rerank** — é o modo `hybrid` da avaliação, para medir o ganho.
-- **Rerank por LLM** — mais lento e mais caro; possível experimento futuro.
-- **bge-reranker-v2-m3** — melhor qualidade, mais pesado em CPU.
+## Alternatives considered
+- **No reranking** — this is the evaluation's `hybrid` mode, used to measure the gain.
+- **LLM reranking** — slower and more expensive; a possible future experiment.
+- **bge-reranker-v2-m3** — better quality, heavier on CPU.
 
-## Consequências
-- Acrescenta latência (centenas de ms em CPU para 30 pares). A tabela de avaliação mostra o custo em latência ao lado do ganho em qualidade.
+## Consequences
+- Adds latency (hundreds of ms on CPU for 30 pairs). The evaluation table shows the latency cost next to the quality gain.
