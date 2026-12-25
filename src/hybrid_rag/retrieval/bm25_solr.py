@@ -1,10 +1,10 @@
-"""Busca léxica BM25 no Apache Solr (ver ADR 0004)."""
+"""BM25 lexical search on Apache Solr (see ADR 0004)."""
 import httpx
 
 from hybrid_rag.config import get_settings
 from hybrid_rag.models import Chunk, Hit
 
-TEXT_FIELD = "text_txt_pt"  # campo dinâmico do configset _default, analisador português
+TEXT_FIELD = "text_txt_pt"  # dynamic field from the _default configset, Portuguese analyzer
 
 
 def index(chunks: list[Chunk]) -> None:

@@ -17,4 +17,4 @@ class Hit:
     source: str
     page: int | None
     score: float
-    scores: dict[str, float] = field(default_factory=dict)  # score de cada etapa
+    scores: dict[str, float] = field(default_factory=dict)  # score from each stage

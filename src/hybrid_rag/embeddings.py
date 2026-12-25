@@ -1,4 +1,4 @@
-"""Embeddings multilíngues E5 (ver ADR 0006)."""
+"""Multilingual E5 embeddings (see ADR 0006)."""
 from functools import lru_cache
 
 from hybrid_rag.config import get_settings
@@ -12,7 +12,7 @@ def _model():
 
 
 def _prefix(kind: str) -> str:
-    # Modelos E5 foram treinados com esses prefixos
+    # E5 models were trained with these prefixes
     return f"{kind}: " if "e5" in get_settings().embedding_model else ""
 
 

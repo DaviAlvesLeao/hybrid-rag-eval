@@ -1,7 +1,7 @@
 [project]
 name = "hybrid-rag-eval"
 version = "0.1.0"
-description = "RAG híbrido (BM25 + vetorial + rerank) com avaliação quantitativa"
+description = "Hybrid RAG (BM25 + vector + rerank) with quantitative evaluation"
 requires-python = ">=3.11"
 dependencies = [
   "pydantic-settings>=2.2",
@@ -41,4 +41,4 @@ pythonpath = ["src", "."]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "UP"]
-extend-ignore = ["B008"]  # FastAPI/Typer usam chamadas em defaults por design
+extend-ignore = ["B008"]  # FastAPI/Typer use calls in defaults by design

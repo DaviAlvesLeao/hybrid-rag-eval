@@ -1,4 +1,4 @@
-"""Busca vetorial no Qdrant (ver ADR 0005)."""
+"""Vector search on Qdrant (see ADR 0005)."""
 import uuid
 from functools import lru_cache
 

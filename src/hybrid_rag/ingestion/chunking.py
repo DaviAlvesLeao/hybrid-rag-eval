@@ -1,4 +1,4 @@
-"""Chunking por janela de palavras com sobreposição (ver ADR 0003)."""
+"""Word-window chunking with overlap (see ADR 0003)."""
 import hashlib
 import re
 
@@ -7,13 +7,13 @@ from hybrid_rag.models import Chunk
 
 def normalize(text: str) -> str:
     text = text.replace("\u00ad", "")
-    text = re.sub(r"-\n(\w)", r"\1", text)  # junta palavras hifenizadas na quebra
+    text = re.sub(r"-\n(\w)", r"\1", text)  # joins words hyphenated at line breaks
     return re.sub(r"\s+", " ", text).strip()
 
 
 def split_words(text: str, size: int, overlap: int) -> list[str]:
     if overlap >= size:
-        raise ValueError("overlap deve ser menor que size")
+        raise ValueError("overlap must be smaller than size")
     words = normalize(text).split(" ")
     if words == [""]:
         return []
