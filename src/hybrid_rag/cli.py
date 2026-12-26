@@ -38,7 +38,7 @@ def ask(question: str, mode: str = "hybrid_rerank"):
 @app.command("eval")
 def run_eval(dataset: Path = Path("eval/dataset.jsonl"), judge: bool = False, k: int = 5):
     """Compare the 4 search modes and generate results/eval_results.md."""
-    from eval.run_eval import main
+    from hybrid_rag.evaluation.run_eval import main
 
     main(dataset, judge=judge, k=k)
 

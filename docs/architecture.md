@@ -25,7 +25,7 @@ flowchart LR
 | `src/hybrid_rag/embeddings.py` | 1–2 | E5 model and query/passage prefixes |
 | `src/hybrid_rag/retrieval/` | 2 | BM25 (Solr), vector (Qdrant), RRF, reranking and the 4 modes |
 | `src/hybrid_rag/generation/` | 3 | Prompt with citations and LLM client |
-| `eval/` | 4 | Dataset, metrics, judge and runner |
+| `src/hybrid_rag/evaluation/`, `eval/` | 4 | Metrics, judge and runner; `eval/` holds the dataset |
 | `src/hybrid_rag/api/`, `ui/`, `tracing.py`, Docker, CI | 5 | Production engineering |
 
 ## Life of a question (`POST /ask`)

@@ -66,8 +66,9 @@ src/hybrid_rag/
   retrieval/   bm25_solr, vector_qdrant, fusion,  (stage 2)
                reranker, hybrid
   generation/  prompts, llm                       (stage 3)
+  evaluation/  metrics, judge, runner             (stage 4)
   api/         FastAPI                            (stage 5)
-eval/          metrics, judge, runner, dataset    (stage 4)
+eval/          evaluation dataset                 (stage 4)
 ui/            Streamlit
 docs/          architecture, ADRs
 ```
